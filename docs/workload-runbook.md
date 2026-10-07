@@ -185,6 +185,15 @@ bash examples/workload_repro.sh run r6_shared_2048
 | `RUN.txt` | 本轮参数:模式、max_new_tokens、链、client 参数、12 台 server 的完整 peer ID、起止时间 |
 | `settings/` | 开跑前的快照:`config/hosts.txt`、`cluster/peers.txt`(每台层号)、`cluster/nodes.txt`(每台 GPU、版本、server 启动命令)、`code/`(脚本副本 + md5)、`prompts/`(题目 + md5)、`MODEL_REVISION`、`pip-freeze.*.txt` |
 
+一屏汇总(整个集群、按测试窗口计算,和其他框架的对比表同一口径):
+```bash
+python3 examples/workload_summary.py ~/wl-results/<日期>/<名字>              # 制表符分隔
+python3 examples/workload_summary.py ~/wl-results/<日期>/<名字> --markdown   # Markdown 表格
+```
+输出:平均生成时延(p50/p90)、平均 TTFT(p50)、p99、整集群吞吐(输出 token/s、请求/分钟)、
+计算占用(实际 FLOP/s ÷ 链上 GPU 标称 fp16 峰值)、GPU 利用率均值、显存峰值合计、TPOT。
+新的运行会把它附在 `REPORT.txt` 末尾。
+
 报告可以随时从日志重新生成(用当时那一版脚本):
 ```bash
 D=~/wl-results/<日期>/<名字>

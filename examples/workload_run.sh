@@ -325,5 +325,9 @@ gpu_arg=()
   echo "records per chain:"
   grep -c '^REC' "$out"/wl.*.log
   [[ -f "$out/DISPATCH.txt" ]] && { echo; grep -v '^  ran:' "$out/DISPATCH.txt"; }
+  if [[ -f examples/workload_summary.py ]]; then
+    echo; echo "------------------------------------------------------------------------"; echo "summary (whole cluster, over the test window)"
+    python3 examples/workload_summary.py "$out"
+  fi
 } 2>&1 | tee "$out/REPORT.txt"
 echo "all results and settings: $out"

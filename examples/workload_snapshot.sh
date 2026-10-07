@@ -68,6 +68,7 @@ rm -rf "$tmp"
 # --- code -------------------------------------------------------------------
 for f in examples/workload_bench.py examples/workload_sample.py examples/workload_split.py \
          examples/workload_run.sh examples/workload_snapshot.sh examples/cluster_gpumon.sh \
+         examples/workload_dispatch.py examples/workload_summary.py examples/workload_repro.sh \
          examples/qwen_cluster.sh examples/run_qwen_server.sh src/petals/client/inference_session.py; do
   [[ -f "$f" ]] && cp "$f" "$out/code/"
 done
