@@ -1,0 +1,169 @@
+{
+  "model": {
+    "layers": 48,
+    "layer_gb_bf16": 3.294,
+    "layer_params_m": 1646.9,
+    "active_params_m": 67.8,
+    "kv_bytes_per_token_layer": 2048,
+    "cache_tokens": 16384,
+    "block_gib": 3.114,
+    "fixed_gib": 1.786,
+    "kv_gib_per_layer": 0.016,
+    "active_ratio_vs_qwen3": 1.19,
+    "t_layer_a30_ms": 0.447,
+    "client_ms": 107.0,
+    "quant": "none"
+  },
+  "limits": {
+    "max_layers": null,
+    "disk_layers": null,
+    "max_disk_gb": 30.0,
+    "disk_free_gb": null
+  },
+  "constants": {
+    "hop_ms": 28.0,
+    "t_layer_a30_ms": 0.44670488208120324,
+    "client_ms": 107.0
+  },
+  "chains": {
+    "A": {
+      "client": "N01",
+      "servers": [
+        {
+          "node": "N01",
+          "gpu": "A30",
+          "layers": "0:6",
+          "n_layers": 6,
+          "max_layers": 6,
+          "mem_gib": 20.5,
+          "one_way_delay_ms": 0.0,
+          "bandwidth_mbps": null,
+          "hop_ms": 30.68,
+          "disk_shards": 6,
+          "disk_gb_est": 23.8
+        },
+        {
+          "node": "N02",
+          "gpu": "A30",
+          "layers": "6:12",
+          "n_layers": 6,
+          "max_layers": 6,
+          "mem_gib": 20.5,
+          "one_way_delay_ms": 0.0355,
+          "bandwidth_mbps": 16392.0,
+          "hop_ms": 30.76,
+          "disk_shards": 6,
+          "disk_gb_est": 23.8
+        },
+        {
+          "node": "N03",
+          "gpu": "A30",
+          "layers": "12:18",
+          "n_layers": 6,
+          "max_layers": 6,
+          "mem_gib": 20.5,
+          "one_way_delay_ms": 0.041,
+          "bandwidth_mbps": 20152.5,
+          "hop_ms": 30.77,
+          "disk_shards": 5,
+          "disk_gb_est": 19.8
+        },
+        {
+          "node": "N04",
+          "gpu": "A30",
+          "layers": "18:24",
+          "n_layers": 6,
+          "max_layers": 6,
+          "mem_gib": 20.5,
+          "one_way_delay_ms": 0.0475,
+          "bandwidth_mbps": 16356.5,
+          "hop_ms": 30.78,
+          "disk_shards": 6,
+          "disk_gb_est": 23.8
+        },
+        {
+          "node": "N05",
+          "gpu": "A30",
+          "layers": "24:30",
+          "n_layers": 6,
+          "max_layers": 6,
+          "mem_gib": 20.5,
+          "one_way_delay_ms": 0.0425,
+          "bandwidth_mbps": 21414.0,
+          "hop_ms": 30.77,
+          "disk_shards": 6,
+          "disk_gb_est": 23.8
+        },
+        {
+          "node": "N06",
+          "gpu": "A30",
+          "layers": "30:36",
+          "n_layers": 6,
+          "max_layers": 6,
+          "mem_gib": 20.5,
+          "one_way_delay_ms": 1.2077,
+          "bandwidth_mbps": 15325.5,
+          "hop_ms": 33.1,
+          "disk_shards": 6,
+          "disk_gb_est": 23.8
+        },
+        {
+          "node": "N07",
+          "gpu": "A30",
+          "layers": "36:42",
+          "n_layers": 6,
+          "max_layers": 6,
+          "mem_gib": 20.5,
+          "one_way_delay_ms": 1.2098,
+          "bandwidth_mbps": 13942.5,
+          "hop_ms": 33.1,
+          "disk_shards": 6,
+          "disk_gb_est": 23.8
+        },
+        {
+          "node": "N08",
+          "gpu": "A30",
+          "layers": "42:48",
+          "n_layers": 6,
+          "max_layers": 6,
+          "mem_gib": 20.5,
+          "one_way_delay_ms": 1.2113,
+          "bandwidth_mbps": 15442.5,
+          "hop_ms": 33.11,
+          "disk_shards": 6,
+          "disk_gb_est": 23.8
+        }
+      ],
+      "tpot_ms": 360.1,
+      "network_ms": 7.59
+    }
+  },
+  "idle": [
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15"
+  ],
+  "baseline": [],
+  "CHAINS": "A:N01,N02,N03,N04,N05,N06,N07,N08",
+  "hosts_blocks": [
+    "N01  blocks=0:6  # A30 | chain A",
+    "N02  blocks=6:12  # A30 | chain A",
+    "N03  blocks=12:18  # A30 | chain A",
+    "N04  blocks=18:24  # A30 | chain A",
+    "N05  blocks=24:30  # A30 | chain A",
+    "N06  blocks=30:36  # A30 | chain A",
+    "N07  blocks=36:42  # A30 | chain A",
+    "N08  blocks=42:48  # A30 | chain A",
+    "N09  blocks=6  # RTX6000 | spare, not in a chain",
+    "N10  blocks=6  # RTX6000 | spare, not in a chain",
+    "N11  blocks=6  # RTX6000 | spare, not in a chain",
+    "N12  blocks=4  # T4 | spare, not in a chain",
+    "N13  blocks=6  # RTX6000 | spare, not in a chain",
+    "N14  blocks=4  # T4 | spare, not in a chain",
+    "N15  blocks=4  # T4 | spare, not in a chain"
+  ]
+}

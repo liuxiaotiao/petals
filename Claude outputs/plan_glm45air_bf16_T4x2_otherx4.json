@@ -1,0 +1,178 @@
+{
+  "model": {
+    "layers": 46,
+    "layer_gb_bf16": 4.68,
+    "block_gib": 4.655,
+    "fixed_gib": 2.072,
+    "kv_gib_per_layer": 0.25,
+    "active_ratio_vs_qwen3": 4.66,
+    "t_layer_a30_ms": 1.749,
+    "client_ms": 160.2,
+    "quant": "none"
+  },
+  "rule": {
+    "big": 4,
+    "small": 2,
+    "exact": true
+  },
+  "client": "N02",
+  "tpot_ms": 614.3,
+  "network_ms": 28.46,
+  "servers": [
+    {
+      "node": "N02",
+      "gpu": "A30",
+      "layers": "0:4",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 0.0,
+      "hop_ms": 35.0
+    },
+    {
+      "node": "N03",
+      "gpu": "A30",
+      "layers": "4:8",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 0.037,
+      "hop_ms": 35.08
+    },
+    {
+      "node": "N01",
+      "gpu": "A30",
+      "layers": "8:12",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 0.0385,
+      "hop_ms": 35.08
+    },
+    {
+      "node": "N04",
+      "gpu": "A30",
+      "layers": "12:16",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 0.0413,
+      "hop_ms": 35.08
+    },
+    {
+      "node": "N05",
+      "gpu": "A30",
+      "layers": "16:20",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 0.0432,
+      "hop_ms": 35.09
+    },
+    {
+      "node": "N08",
+      "gpu": "A30",
+      "layers": "20:24",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 1.1957,
+      "hop_ms": 37.4
+    },
+    {
+      "node": "N07",
+      "gpu": "A30",
+      "layers": "24:28",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 1.2063,
+      "hop_ms": 37.42
+    },
+    {
+      "node": "N09",
+      "gpu": "A30",
+      "layers": "28:32",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 1.21,
+      "hop_ms": 37.43
+    },
+    {
+      "node": "N06",
+      "gpu": "A30",
+      "layers": "32:36",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 1.2215,
+      "hop_ms": 37.45
+    },
+    {
+      "node": "N12",
+      "gpu": "RTX6000",
+      "layers": "36:40",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 3.0717,
+      "hop_ms": 43.0
+    },
+    {
+      "node": "N11",
+      "gpu": "RTX6000",
+      "layers": "40:44",
+      "n_layers": 4,
+      "quant": "none",
+      "mem_gib": 20.7,
+      "disk_gb": 25.0,
+      "one_way_delay_ms": 3.0752,
+      "hop_ms": 43.01
+    },
+    {
+      "node": "N13",
+      "gpu": "T4",
+      "layers": "44:46",
+      "n_layers": 2,
+      "quant": "none",
+      "mem_gib": 11.4,
+      "disk_gb": 15.0,
+      "one_way_delay_ms": 3.0873,
+      "hop_ms": 43.06
+    }
+  ],
+  "idle": [
+    "N10",
+    "N14",
+    "N15"
+  ],
+  "CHAINS": "A:N02,N03,N01,N04,N05,N08,N07,N09,N06,N12,N11,N13",
+  "hosts_blocks": [
+    "N02  blocks=0:4  # A30 none | chain A",
+    "N03  blocks=4:8  # A30 none | chain A",
+    "N01  blocks=8:12  # A30 none | chain A",
+    "N04  blocks=12:16  # A30 none | chain A",
+    "N05  blocks=16:20  # A30 none | chain A",
+    "N08  blocks=20:24  # A30 none | chain A",
+    "N07  blocks=24:28  # A30 none | chain A",
+    "N09  blocks=28:32  # A30 none | chain A",
+    "N06  blocks=32:36  # A30 none | chain A",
+    "N12  blocks=36:40  # RTX6000 none | chain A",
+    "N11  blocks=40:44  # RTX6000 none | chain A",
+    "N13  blocks=44:46  # T4 none | chain A",
+    "N10  # RTX6000 | idle",
+    "N14  # T4 | idle",
+    "N15  # T4 | idle"
+  ]
+}
